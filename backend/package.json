@@ -13,5 +13,10 @@
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }
