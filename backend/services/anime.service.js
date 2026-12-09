@@ -3,5 +3,9 @@ function obtenerAnimes() {
     const animes = db.prepare('SELECT * FROM anime').all();
     return animes;
 }
-module.exports = { obtenerAnimes };
+function obtenerAnimePorId(id){
+    const animes = db.prepare('SELECT * FROM anime WHERE id = ?').get(id);
+    return animes;
+}
+module.exports = { obtenerAnimes, obtenerAnimePorId };
 
