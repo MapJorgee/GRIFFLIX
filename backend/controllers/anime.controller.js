@@ -20,4 +20,15 @@ function crearAnime (req, res) {
     return res.status(201).json({"Mensaje": 'Exito', "id": resultado.lastInsertRowid});
 }
 
-module.exports = { listarAnimes, buscarAnime, crearAnime };
+function modificarAnime (req, res) {
+    const id = req.params.id;
+    const anime= req.body;
+    const modificacion = animeService.modificarAnime(id, anime);
+    if (modificacion.changes === 0) {
+        return res.status(404).json({error: 'No se ha modificado nada'});
+    }else {
+        return res.status(200).json('Exito');
+    }
+}
+
+module.exports = { listarAnimes, buscarAnime, crearAnime, modificarAnime};
