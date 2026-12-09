@@ -31,4 +31,14 @@ function modificarAnime (req, res) {
     }
 }
 
-module.exports = { listarAnimes, buscarAnime, crearAnime, modificarAnime};
+function eliminarAnime (req, res) {
+    const id = req.params.id;
+    const resultado = animeService.eliminarAnime(id);
+    if (resultado.changes === 0) {
+        return res.status(404).json({error: 'No se ha eliminado nada'});
+    } else {
+        return res.status(200).json('Exito');
+    }
+}
+
+module.exports = { listarAnimes, buscarAnime, crearAnime, modificarAnime, eliminarAnime};
