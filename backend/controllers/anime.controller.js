@@ -14,4 +14,10 @@ function buscarAnime (req, res) {
     res.json(anime);
 }
 
-module.exports = { listarAnimes, buscarAnime };
+function crearAnime (req, res) {
+    const anime = req.body;
+    const resultado = animeService.crearAnime(anime);
+    return res.status(201).json({"Mensaje": 'Exito', "id": resultado.lastInsertRowid});
+}
+
+module.exports = { listarAnimes, buscarAnime, crearAnime };
