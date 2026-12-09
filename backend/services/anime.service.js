@@ -14,11 +14,17 @@ function crearAnime(anime){
         .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.finalizado);
     return resultado;
 }
+
 function modificarAnime(id, anime){
     const modificacion = db.prepare('UPDATE anime SET titulo = ?, sinopsis = ?, genero = ?, episodios = ?, puntuacion = ?, fecha_estreno = ?, finalizado = ? WHERE id = ?')
         .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.finalizado, id);
     return modificacion;
 }
 
-module.exports = { obtenerAnimes, obtenerAnimePorId, crearAnime, modificarAnime };
+function eliminarAnime(id){
+    const resultado = db.prepare('DELETE FROM anime WHERE id = ?')
+        .run(id)
+    return resultado;
+}
+module.exports = { obtenerAnimes, obtenerAnimePorId, crearAnime, modificarAnime, eliminarAnime };
 
