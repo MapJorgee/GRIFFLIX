@@ -7,6 +7,8 @@ app.get("/", (req, res) => {
     res.send("Bienvenido a GRIFFLIX")
 });
 
+app.use(express.json());
+
 app.use('/animes', animeRoutes);
 
 app.listen(puerto, () => {
