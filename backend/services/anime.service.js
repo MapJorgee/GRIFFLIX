@@ -10,14 +10,14 @@ function obtenerAnimePorId(id){
     return animes;
 }
 function crearAnime(anime){
-    const resultado = db.prepare('INSERT INTO anime (titulo, sinopsis, genero, episodios, puntuacion, fecha_estreno, finalizado) VALUES (?,?,?,?,?,?,?)')
-        .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.finalizado);
+    const resultado = db.prepare('INSERT INTO anime (titulo, sinopsis, genero, episodios, puntuacion, fecha_estreno, recomendada, finalizado) VALUES (?,?,?,?,?,?,?)')
+        .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.recomendada, anime.finalizado);
     return resultado;
 }
 
 function modificarAnime(id, anime){
-    const modificacion = db.prepare('UPDATE anime SET titulo = ?, sinopsis = ?, genero = ?, episodios = ?, puntuacion = ?, fecha_estreno = ?, finalizado = ? WHERE id = ?')
-        .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.finalizado, id);
+    const modificacion = db.prepare('UPDATE anime SET titulo = ?, sinopsis = ?, genero = ?, episodios = ?, puntuacion = ?, fecha_estreno = ?, recomendada = ?, finalizado = ? WHERE id = ?')
+        .run(anime.titulo, anime.sinopsis, anime.genero, anime.episodios, anime.puntuacion, anime.fecha_estreno, anime.recomendada, anime.finalizado, id);
     return modificacion;
 }
 

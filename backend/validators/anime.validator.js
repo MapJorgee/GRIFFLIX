@@ -36,6 +36,10 @@ function validarAnime(anime) {
         return 'La fecha no es valida';
     }
 
+    if (anime.recomendada !== 0 && anime.recomendada !== 1) {
+        return 'Recomendada debe ser 0 o 1';
+    }
+
     if (anime.finalizado !== 0 && anime.finalizado !== 1) {
         return 'Finalizado debe ser 0 o 1';
     }
